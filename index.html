@@ -65,6 +65,40 @@
         #portfolio, #divers { margin-top: 1.25rem; }
         .cv-section-summary { padding: 1rem .75rem; font-size: .9375rem; }
       }
+
+      /* Bandeau : respiration et mise en valeur du titre professionnel */
+      #title .cv-intro { padding: 3rem 1rem 3rem; }
+      #title .cv-name { font-size: clamp(2rem, 3.5vw, 2.75rem) !important; line-height: 1.2; margin: 0 0 1.25rem; }
+      #title .cv-role {
+        display: block;
+        width: fit-content;
+        max-width: 100%;
+        box-sizing: border-box;
+        margin: 0 auto 1.15rem !important;
+        padding: .85rem 1.65rem !important;
+        font-size: clamp(1.05rem, 2vw, 1.4rem) !important;
+        font-weight: 700;
+        line-height: 1.5;
+        text-align: center;
+        color: #fff;
+        border: 1px solid rgba(255,255,255,.82) !important;
+        border-radius: 12px !important;
+        background: rgba(255,255,255,.07) !important;
+        box-shadow: none !important;
+      }
+      #title .cv-summary { margin: 0 auto 1.65rem; line-height: 1.6; }
+      #title .cv-strengths { margin-bottom: 1.8rem; }
+      #title .cv-strengths li { margin-bottom: .7rem; }
+      #title .cv-strengths li:last-child { margin-bottom: 0; }
+      #diplomes { padding-top: 2.5rem; }
+      @media (max-width: 767.98px) {
+        #title .cv-intro { padding: 2rem .75rem 2rem; }
+        #title .cv-name { font-size: 2rem !important; margin-bottom: 1rem; }
+        #title .cv-role { font-size: 1.05rem !important; padding: .8rem .85rem !important; margin-bottom: 1rem !important; }
+        #title .cv-summary { margin-bottom: 1.3rem; }
+        #title .cv-strengths { margin-bottom: 1.5rem; }
+        #diplomes { padding-top: 1.5rem; }
+      }
     </style>
 
 </head>
