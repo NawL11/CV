@@ -66,38 +66,49 @@
         .cv-section-summary { padding: 1rem .75rem; font-size: .9375rem; }
       }
 
-      /* Bandeau : respiration et mise en valeur du titre professionnel */
-      #title .cv-intro { padding: 3rem 1rem 3rem; }
-      #title .cv-name { font-size: clamp(2rem, 3.5vw, 2.75rem) !important; line-height: 1.2; margin: 0 0 1.25rem; }
+      /* Bandeau d'accueil : hiérarchie visuelle et responsive */
+      #title .cv-intro { max-width: 1000px; margin: 0 auto; padding: 48px 24px 52px; }
+      #title .cv-name { font-family: "Poppins", sans-serif; font-size: 44px !important; line-height: 1.2; margin: 0 0 26px; }
+      #title .cv-avatar { margin-bottom: 24px !important; }
       #title .cv-role {
         display: block;
-        width: fit-content;
-        max-width: 100%;
+        width: min(100%, 760px);
         box-sizing: border-box;
-        margin: 0 auto 1.15rem !important;
-        padding: .85rem 1.65rem !important;
-        font-size: clamp(1.05rem, 2vw, 1.4rem) !important;
-        font-weight: 700;
-        line-height: 1.5;
+        margin: 0 auto 24px !important;
+        padding: 25px 32px !important;
         text-align: center;
-        color: #fff;
-        border: 1px solid rgba(255,255,255,.82) !important;
-        border-radius: 12px !important;
-        background: rgba(255,255,255,.07) !important;
-        box-shadow: none !important;
+        color: #FFFFFF !important;
+        border: 1.5px solid #83D5DE !important;
+        border-radius: 16px !important;
+        background: #176D80 !important;
+        box-shadow: 0 5px 20px rgba(0,0,0,.15) !important;
       }
-      #title .cv-summary { margin: 0 auto 1.65rem; line-height: 1.6; }
-      #title .cv-strengths { margin-bottom: 1.8rem; }
-      #title .cv-strengths li { margin-bottom: .7rem; }
+      #title .cv-role span { display: block; width: 100%; text-align: center; color: #FFFFFF !important; font-family: "Poppins", sans-serif; font-weight: 700; line-height: 1.35; }
+      #title .cv-role-main { font-size: 30px; }
+      #title .cv-role-secondary { font-size: 25px; }
+      #title .cv-role-main::after { content: ""; display: block; width: 76px; height: 2px; border-radius: 2px; background: #83D5DE; margin: 14px auto; }
+      #title .cv-summary { max-width: 760px; margin: 0 auto 32px; font-size: 17px; line-height: 1.6; }
+      #title .cv-strengths { max-width: 760px; margin: 0 auto 36px; }
+      #title .cv-strengths li { gap: 12px; margin-bottom: 16px; font-size: 16px; line-height: 1.55; }
       #title .cv-strengths li:last-child { margin-bottom: 0; }
-      #diplomes { padding-top: 2.5rem; }
+      #title .cv-strengths li > div { min-width: 0; }
+      #title .cv-strengths strong { display: block; font-weight: 700; margin-bottom: 3px; }
+      #title .cv-actions { gap: 16px; }
+      #diplomes { padding-top: 40px; }
       @media (max-width: 767.98px) {
-        #title .cv-intro { padding: 2rem .75rem 2rem; }
-        #title .cv-name { font-size: 2rem !important; margin-bottom: 1rem; }
-        #title .cv-role { font-size: 1.05rem !important; padding: .8rem .85rem !important; margin-bottom: 1rem !important; }
-        #title .cv-summary { margin-bottom: 1.3rem; }
-        #title .cv-strengths { margin-bottom: 1.5rem; }
-        #diplomes { padding-top: 1.5rem; }
+        #title .cv-intro { padding: 30px 8px 36px; }
+        #title .cv-avatar { margin-bottom: 18px !important; }
+        #title .cv-name { font-size: 32px !important; margin-bottom: 22px; }
+        #title .cv-role { width: 100%; padding: 22px 10px !important; margin-bottom: 22px !important; border-radius: 12px !important; }
+        #title .cv-role-main { font-size: clamp(18px, 5vw, 22px); }
+        #title .cv-role-secondary { font-size: clamp(17px, 4.5vw, 20px); }
+        #title .cv-role-main::after { margin: 12px auto; }
+        #title .cv-summary { font-size: 15px; margin-bottom: 26px; }
+        #title .cv-strengths { margin-bottom: 30px; }
+        #title .cv-strengths li { font-size: 15px; gap: 9px; margin-bottom: 16px; }
+        #title .cv-actions { gap: 12px; width: 100%; max-width: 300px; }
+        #title .cv-download .dropdown-menu { min-width: 100%; max-width: 100%; }
+        #diplomes { padding-top: 28px; }
       }
     </style>
 
@@ -128,14 +139,17 @@
     <div class="cv-intro">
       <img class="cv-avatar d-block mx-auto mb-3" src="./images/Profil image.png" alt="Portrait de Nawal W." width="172" height="157">
       <h1 class="cv-name fw-bold">Nawal W.</h1>
-      <h2 class="cv-role">Contrôle de gestion opérationnel · Audit &amp; Contrôle interne</h2>
+      <h2 class="cv-role">
+        <span class="cv-role-main">Contrôle de gestion opérationnel</span>
+        <span class="cv-role-secondary">Audit &amp; Contrôle interne</span>
+      </h2>
       <p class="cv-summary">Expertise financière, pilotage de la performance et maîtrise des risques</p>
       <ul class="cv-strengths">
-        <li>Expérience confirmée en gestion comptable et financière.</li>
-        <li>Pilotage budgétaire, analyse des écarts, des marges et de la rentabilité.</li>
-        <li>Audit interne, évaluation des risques et de l’efficacité des dispositifs de contrôle interne.</li>
-        <li>Gouvernance, délégations de pouvoirs, optimisation des processus et suivi des plans d’action.</li>
-        <li>Business Intelligence et analyse de données : Power BI, Excel avancé, Python et SQL.</li>
+        <li><div><strong>Expertise financière</strong>Expérience confirmée en gestion comptable et financière.</div></li>
+        <li><div><strong>Pilotage budgétaire</strong>Analyse des écarts, des marges et de la rentabilité.</div></li>
+        <li><div><strong>Audit &amp; contrôle interne</strong>Évaluation des risques et de l’efficacité des contrôles.</div></li>
+        <li><div><strong>Gouvernance</strong>Délégations de pouvoirs, optimisation des processus et suivi des plans d’action.</div></li>
+        <li><div><strong>Business Intelligence &amp; Data</strong>Power BI, Excel avancé, Python et SQL.</div></li>
       </ul>
       <div class="cv-actions">
         <a href="https://www.linkedin.com/in/nawal-widadi" class="btn btn-primary">
