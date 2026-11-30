@@ -171,39 +171,43 @@
       #diplomes .cv-diploma-cards {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
-        gap: 24px;
+        gap: 18px;
         width: 100%;
         max-width: 1000px;
         margin: 0 auto;
-        padding: 36px 0 20px;
+        padding: 28px 0 16px;
         box-sizing: border-box;
       }
       #diplomes .cv-diploma-card {
         display: grid;
-        grid-template-columns: 170px minmax(0, 1fr);
+        grid-template-columns: 132px minmax(0, 1fr);
         align-items: center;
-        gap: 24px;
+        gap: 20px;
         width: 100%;
         box-sizing: border-box;
         margin: 0;
-        padding: 24px;
+        padding: 18px 22px;
         border: 1px solid #dce5ed;
         border-radius: 14px;
         background: #fff;
         box-shadow: 0 3px 12px rgba(22,54,79,.09);
       }
       #diplomes .cv-school-logo {
-        display: block;
+        display: flex;
+        align-items: center;
+        justify-content: center;
         width: 100%;
+        max-width: 132px;
+        height: 96px;
         min-width: 0;
         margin: 0 auto;
       }
       #diplomes .cv-school-logo img {
         display: block !important;
         width: 100% !important;
-        height: auto !important;
+        height: 100% !important;
         max-width: 100% !important;
-        max-height: none !important;
+        max-height: 100% !important;
         margin: 0 auto !important;
         padding: 0 !important;
         border: 0 !important;
@@ -242,10 +246,10 @@
         #diplomes .cv-diploma-card {
           grid-template-columns: minmax(0, 1fr);
           justify-items: center;
-          gap: 15px;
-          padding: 20px 16px;
+          gap: 8px;
+          padding: 14px 16px;
         }
-        #diplomes .cv-school-logo { width: min(100%, 180px); }
+        #diplomes .cv-school-logo { width: min(100%, 120px); max-width: 120px; height: 84px; }
         #diplomes .cv-school-content { width: 100%; }
         #diplomes .cv-school-heading { flex-direction: column; align-items: center; text-align: center; }
         #diplomes .cv-school-heading h6 { font-size: 15px; }
