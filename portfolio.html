@@ -123,6 +123,22 @@
         @media (max-width: 575.98px) {
             .report-actions { flex-direction: column; align-items: stretch; }
         }
+        /* Pleine largeur en paysage sur mobile : défilement vertical si nécessaire. */
+        .report-display-controls { display: flex; align-items: center; gap: 6px; }
+        .report-display-controls [hidden] { display: none !important; }
+        .report-viewer.is-expanded.is-wide .report-stage {
+            display: flex; flex-direction: column; align-items: center;
+            justify-content: flex-start; overflow-x: hidden; overflow-y: auto;
+            overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+        }
+        .report-viewer.is-expanded.is-wide .report-container {
+            flex: 0 0 auto; max-height: none;
+        }
+        @media (orientation: landscape) and (pointer: coarse), (orientation: landscape) and (max-height: 500px) {
+            .report-viewer.is-expanded .report-toolbar { padding-block: 3px; }
+            .report-viewer.is-expanded .report-toolbar > .fw-semibold { font-size: .75rem; }
+            .report-viewer.is-expanded .report-toolbar .btn { font-size: .72rem; padding: 3px 8px; white-space: nowrap; }
+        }
         body.report-expanded { overflow: hidden; }
     </style>
 </head>
@@ -168,7 +184,11 @@
         <div id="report-viewer" class="report-viewer" role="region" aria-label="Rapport Power BI">
             <div class="report-toolbar">
                 <span class="fw-semibold small">Tableau de bord interactif</span>
-                <button id="report-close" class="btn btn-sm btn-outline-light" type="button">✕ Fermer</button>
+                <div class="report-display-controls">
+                    <button id="report-view-mode" class="btn btn-sm btn-outline-light" type="button" hidden>Vue entière</button>
+                    <button id="report-scroll" class="btn btn-sm btn-outline-light" type="button" hidden>Bas ↓</button>
+                    <button id="report-close" class="btn btn-sm btn-outline-light" type="button">✕ Fermer</button>
+                </div>
                 <span class="report-rotate-hint">Tournez votre téléphone en mode paysage pour une lecture optimale.</span>
             </div>
             <div class="report-stage">
@@ -249,6 +269,25 @@
     const stage = viewer.querySelector('.report-stage');
     let expanded = false, nativeMode = false, locked = false;
     let fitFrame = 0;
+    const mode = document.getElementById('report-view-mode');
+    const scroll = document.getElementById('report-scroll');
+    const landscapeMobile = matchMedia('(orientation: landscape) and (pointer: coarse), (orientation: landscape) and (max-height: 500px)');
+    let modePreference = null;
+    function updateScrollButton() {
+        scroll.hidden = !viewer.classList.contains('is-wide') || stage.scrollHeight <= stage.clientHeight + 2;
+        scroll.textContent = stage.scrollTop >= (stage.scrollHeight - stage.clientHeight) / 2 ? 'Haut ↑' : 'Bas ↓';
+    }
+    stage.addEventListener('scroll', updateScrollButton, {passive: true});
+    mode.addEventListener('click', function () {
+        modePreference = viewer.classList.contains('is-wide') ? 'fit' : 'wide';
+        stage.scrollTop = 0;
+        fitReport();
+    });
+    scroll.addEventListener('click', function () {
+        const bottom = stage.scrollHeight - stage.clientHeight;
+        stage.scrollTop = stage.scrollTop >= bottom / 2 ? 0 : bottom;
+        updateScrollButton();
+    });
     // Rapport 16:9 et 56 px pour les commandes Power BI (Microsoft Learn).
     function fitReport() {
         if (!expanded) return;
@@ -257,17 +296,25 @@
         viewer.style.setProperty('--report-height', `${vv ? vv.height : window.innerHeight}px`);
         viewer.style.setProperty('--report-top', `${vv ? vv.offsetTop : 0}px`);
         viewer.style.setProperty('--report-left', `${vv ? vv.offsetLeft : 0}px`);
+        const canUseWide = landscapeMobile.matches;
+        const wide = canUseWide && modePreference !== 'fit';
+        viewer.classList.toggle('is-wide', wide);
+        mode.hidden = !canUseWide;
+        mode.textContent = wide ? 'Vue entière' : 'Pleine largeur';
+        if (!wide) { scroll.hidden = true; stage.scrollTop = 0; }
         const css = getComputedStyle(stage);
         const availableWidth = Math.max(0, stage.clientWidth - parseFloat(css.paddingLeft) - parseFloat(css.paddingRight));
         const availableHeight = Math.max(0, stage.clientHeight - parseFloat(css.paddingTop) - parseFloat(css.paddingBottom));
         if (!availableWidth || !availableHeight) return;
         const controls = 56;
-        const width = availableHeight > controls + 1
+        const width = wide ? availableWidth : availableHeight > controls + 1
             ? Math.min(availableWidth, (availableHeight - controls) * 16 / 9)
             : availableWidth;
-        const height = Math.min(availableHeight, width * 9 / 16 + controls);
+        const height = wide ? Math.max(availableHeight, width * 9 / 16 + controls)
+            : Math.min(availableHeight, width * 9 / 16 + controls);
         viewer.style.setProperty('--report-fit-width', `${Math.floor(width)}px`);
         viewer.style.setProperty('--report-fit-height', `${Math.floor(height)}px`);
+        updateScrollButton();
     }
     function scheduleFit() {
         if (!expanded) return;
@@ -295,7 +342,11 @@
         nativeMode = false;
         unlock();
         cancelAnimationFrame(fitFrame);
-        viewer.classList.remove('is-expanded');
+        viewer.classList.remove('is-expanded', 'is-wide');
+        stage.scrollTop = 0;
+        modePreference = null;
+        mode.hidden = true;
+        scroll.hidden = true;
         ['width','height','top','left','fit-width','fit-height'].forEach(k => viewer.style.removeProperty('--report-' + k));
         document.body.classList.remove('report-expanded');
         open.setAttribute('aria-expanded', 'false');
