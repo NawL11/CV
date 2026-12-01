@@ -74,15 +74,14 @@
         padding: 25px 32px !important;
         text-align: center;
         color: #FFFFFF !important;
-        border: 1.5px solid #83D5DE !important;
+        border: 2px solid #A8C9E6 !important;
         border-radius: 16px !important;
-        background: #176D80 !important;
-        box-shadow: 0 5px 20px rgba(0,0,0,.15) !important;
+        background: linear-gradient(115deg, #235B91 0%, #286FA3 55%, #287FB0 100%) !important;
+        box-shadow: 0 5px 14px rgba(8,30,65,.23), inset 0 1px 0 rgba(255,255,255,.12) !important;
       }
       #title .cv-role span { display: block; width: 100%; text-align: center; color: #FFFFFF !important; font-family: "Poppins", sans-serif; font-weight: 700; line-height: 1.35; }
-      #title .cv-role-main { font-size: 30px; }
-      #title .cv-role-secondary { font-size: 25px; }
-      #title .cv-role-main::after { content: ""; display: block; width: 76px; height: 2px; border-radius: 2px; background: #83D5DE; margin: 14px auto; }
+      #title .cv-role-main, #title .cv-role-secondary { font-size: clamp(20px, 2.5vw, 27px); text-transform: uppercase; }
+      #title .cv-role-main::after { content: ""; display: block; width: 76px; height: 2px; border-radius: 2px; background: currentColor; margin: 14px auto; }
       #title .cv-summary { max-width: 760px; margin: 0 auto 32px; font-size: 17px; line-height: 1.6; }
       #title .cv-strengths { max-width: 760px; margin: 0 auto 36px; }
       #title .cv-strengths li { gap: 12px; margin-bottom: 16px; font-size: 16px; line-height: 1.55; }
@@ -96,8 +95,7 @@
         #title .cv-avatar { margin-bottom: 18px !important; }
         #title .cv-name { font-size: 32px !important; margin-bottom: 22px; }
         #title .cv-role { width: 100%; padding: 22px 10px !important; margin-bottom: 22px !important; border-radius: 12px !important; }
-        #title .cv-role-main { font-size: clamp(18px, 5vw, 22px); }
-        #title .cv-role-secondary { font-size: clamp(17px, 4.5vw, 20px); }
+        #title .cv-role-main, #title .cv-role-secondary { font-size: clamp(16px, 4.5vw, 20px); }
         #title .cv-role-main::after { margin: 12px auto; }
         #title .cv-summary { font-size: 15px; margin-bottom: 26px; }
         #title .cv-strengths { margin-bottom: 30px; }
@@ -108,7 +106,7 @@
       }
     
       /* Portrait et logos : styles limités aux rubriques concernées */
-      #title .cv-portrait { display:block; width:185px; height:185px; object-fit:cover; object-position:center 35%; border-radius:16px; border:3px solid #fff; box-shadow:0 6px 20px rgba(0,0,0,.18); margin:0 auto 24px; }
+      #title .cv-portrait { display:block; width:185px; height:185px; object-fit:cover; object-position:center 35%; border-radius:16px; border:3px solid #344B63; box-shadow:0 6px 20px rgba(10,25,48,.28); margin:0 auto 24px; }
       #experience .icon-square { width:100px; min-width:100px; height:80px; background:transparent !important; box-shadow:none !important; border:0 !important; }
       #experience .icon-square img { width:100% !important; height:100% !important; max-width:100% !important; object-fit:contain; border-radius:0 !important; }
       #experience h3 { text-align:left !important; color:#16364F !important; line-height:1.4; }
